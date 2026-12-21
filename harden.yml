@@ -5,15 +5,15 @@
   tasks:
     - name: Check SSH port reachability
       ansible.builtin.wait_for:
-          host: "{{ ansible_host }}"
-          port: "{{ ssh_port }}"
-          timeout: 10
+        host: "{{ ansible_host }}"
+        port: "{{ ssh_port }}"
+        timeout: 10
       delegate_to: localhost
       become: false
 
     - name: Check ansible can log in
       ansible.builtin.ping:
-      become: false    
+      become: false
 
     - name: Check sudo works
       ansible.builtin.command: id -u
