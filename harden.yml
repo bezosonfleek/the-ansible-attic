@@ -1,0 +1,22 @@
+- name: Server fleet hardening
+  hosts: vps
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Check SSH port reachability
+      ansible.builtin.wait_for:
+          host: "{{ ansible_host }}"
+          port: "{{ ssh_port }}"
+          timeout: 10
+      delegate_to: localhost
+      become: false
+
+    - name: Check ansible can log in
+      ansible.builtin.ping:
+      become: false    
+
+    - name: Check sudo works
+      ansible.builtin.command: id -u
+      register: uid
+      changed_when: false
+      failed_when: uid.stdout != "0"

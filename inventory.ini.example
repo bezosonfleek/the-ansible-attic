@@ -1,0 +1,3 @@
+[vps]
+hostname-1 ansible_host=<host1-IP>
+hostname-2 ansible_host=<host2-IP>
